@@ -18,19 +18,16 @@ public abstract class BundleItem extends Item {
         super(properties);
     }
 
-    // 获取币袋中存储的硬币数量
     public int getStoredCoins(ItemStack stack) {
         CompoundTag tag = stack.getTag();
         return tag != null ? tag.getInt(STORED_COINS_TAG) : 0;
     }
 
-    // 设置币袋中存储的硬币数量 (改为 protected)
     protected void setStoredCoins(ItemStack stack, int amount) {
         CompoundTag tag = stack.getOrCreateTag();
         tag.putInt(STORED_COINS_TAG, Math.min(amount, MAX_COINS));
     }
 
-    // 获取玩家背包中特定类型的硬币总价值 (改为 protected)
     protected int getCoinsInInventory(Player player, CoinType coinType) {
         int total = 0;
         for (ItemStack stack : player.getInventory().items) {
@@ -42,7 +39,6 @@ public abstract class BundleItem extends Item {
         return total;
     }
 
-    // 从玩家背包中移除指定价值的硬币 (改为 protected)
     protected void removeCoinsFromInventory(Player player, int amountToRemove, CoinType coinType) {
         int remaining = amountToRemove;
 
@@ -87,7 +83,7 @@ public abstract class BundleItem extends Item {
         return InteractionResultHolder.pass(bundle);
     }
 
-    // 抽象方法，子类实现具体存取逻辑
+    //子类实现具体存取逻辑
     protected abstract InteractionResultHolder<ItemStack> depositCoins(Player player, ItemStack bundle);
     protected abstract InteractionResultHolder<ItemStack> withdrawCoins(Player player, ItemStack bundle);
 }

@@ -7,12 +7,32 @@ import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import org.jetbrains.annotations.NotNull;
 
 public class GoldCoinBundleItem extends BundleItem {
     private static final int WITHDRAW_AMOUNT = 1000;
 
     public GoldCoinBundleItem(Properties properties) {
         super(properties);
+    }
+    @Override
+    public boolean isBarVisible(@NotNull ItemStack stack) {
+        // 总是显示耐久条（库存指示器）
+        return true;
+    }
+
+    @Override
+    public int getBarWidth(@NotNull ItemStack stack) {
+        // 计算耐久条宽度（基于库存量）
+        int stored = getStoredCoins(stack);
+        float ratio = stored / (float) MAX_COINS;
+        return Math.round(13.0F * ratio);
+    }
+
+    @Override
+    public int getBarColor(@NotNull ItemStack stack) {
+        // 使用金色耐久条
+        return 0xFFD700; // 金色
     }
 
     @Override
