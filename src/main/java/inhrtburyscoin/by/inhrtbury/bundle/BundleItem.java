@@ -1,5 +1,6 @@
 package inhrtburyscoin.by.inhrtbury.bundle;
 
+import inhrtburyscoin.by.inhrtbury.InhrtburysCoinMod;
 import inhrtburyscoin.by.inhrtbury.coin.CoinItem;
 import inhrtburyscoin.by.inhrtbury.coin.CoinType;
 import net.minecraft.nbt.CompoundTag;
@@ -11,7 +12,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
 public abstract class BundleItem extends Item {
-    protected static final int MAX_COINS = 10000; // 改为 protected
+    protected static final int MAX_COINS = 10000;
     private static final String STORED_COINS_TAG = "StoredCoins";
 
     public BundleItem(Properties properties) {

@@ -1,5 +1,6 @@
 package inhrtburyscoin.by.inhrtbury.bundle;
 
+import inhrtburyscoin.by.inhrtbury.InhrtburysCoinMod;
 import inhrtburyscoin.by.inhrtbury.ItemsRegistry;
 import inhrtburyscoin.by.inhrtbury.coin.CoinType;
 import net.minecraft.network.chat.Component;
@@ -8,6 +9,9 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
+
+import java.util.function.Supplier;
+
 
 public class GoldCoinBundleItem extends BundleItem {
     private static final int WITHDRAW_AMOUNT = 1000;
@@ -54,6 +58,7 @@ public class GoldCoinBundleItem extends BundleItem {
         int toDeposit = Math.min(availableSpace, Math.min(coinsInInventory, MAX_COINS));
         removeCoinsFromInventory(player, toDeposit, CoinType.GOLD);
         setStoredCoins(bundle, stored + toDeposit);
+        InhrtburysCoinMod.LOGGER.info("toDeposit:" + toDeposit);
 
         player.displayClientMessage(
                 Component.translatable("bundle.inhrtburyscoin.deposited", toDeposit),
@@ -61,6 +66,17 @@ public class GoldCoinBundleItem extends BundleItem {
         );
 
         return InteractionResultHolder.success(bundle);
+    }
+    private void handleCoins(Player player, int amount, int coinValue, Supplier<Item> coinSupplier) {
+        if (amount < coinValue) return;
+
+        int count = amount / coinValue;
+        Item coinItem = coinSupplier.get();
+        ItemStack stack = new ItemStack(coinItem, count);
+
+        if (!player.addItem(stack)) {
+            player.drop(stack, false);
+        }
     }
 
     @Override
@@ -79,33 +95,21 @@ public class GoldCoinBundleItem extends BundleItem {
         int remaining = toWithdraw;
 
         // 50金币硬币
-        Item fiftyCoin = ItemsRegistry.FIFTY_GOLD_COINS.get();
-        int fiftyCount = remaining / 50;
-        if (fiftyCount > 0) {
-            player.addItem(new ItemStack(fiftyCoin, fiftyCount));
-            remaining %= 50;
-        }
+        handleCoins(player, remaining, 50, ItemsRegistry.FIFTY_GOLD_COINS);
+        remaining %= 50;
 
-        // 10金币硬币
         if (remaining >= 10) {
-            Item tenCoin = ItemsRegistry.TEN_GOLD_COINS.get();
-            int tenCount = remaining / 10;
-            player.addItem(new ItemStack(tenCoin, tenCount));
+            handleCoins(player, remaining, 10, ItemsRegistry.TEN_GOLD_COINS);
             remaining %= 10;
         }
 
-        // 5金币硬币
         if (remaining >= 5) {
-            Item fiveCoin = ItemsRegistry.FIVE_GOLD_COINS.get();
-            int fiveCount = remaining / 5;
-            player.addItem(new ItemStack(fiveCoin, fiveCount));
+            handleCoins(player, remaining, 5, ItemsRegistry.FIVE_GOLD_COINS);
             remaining %= 5;
         }
 
-        // 1金币硬币
         if (remaining > 0) {
-            Item oneCoin = ItemsRegistry.GOLD_COIN.get();
-            player.addItem(new ItemStack(oneCoin, remaining));
+            handleCoins(player, remaining, 1, ItemsRegistry.GOLD_COIN);
         }
 
         player.displayClientMessage(

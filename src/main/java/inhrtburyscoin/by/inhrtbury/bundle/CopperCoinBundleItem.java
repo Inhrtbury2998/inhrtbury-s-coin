@@ -7,8 +7,8 @@ import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-
 import org.jetbrains.annotations.NotNull;
+import java.util.function.Supplier;
 
 public class CopperCoinBundleItem extends BundleItem {
     private static final int WITHDRAW_AMOUNT = 1000;
@@ -61,6 +61,20 @@ public class CopperCoinBundleItem extends BundleItem {
         return InteractionResultHolder.success(bundle);
     }
 
+    // 新增硬币处理方法，统一处理物品添加逻辑
+    private void handleCoins(Player player, int amount, int coinValue, Supplier<Item> coinSupplier) {
+        if (amount < coinValue) return;
+
+        int count = amount / coinValue;
+        Item coinItem = coinSupplier.get();
+        ItemStack stack = new ItemStack(coinItem, count);
+
+        // 无法放入背包时掉落物品
+        if (!player.addItem(stack)) {
+            player.drop(stack, false);
+        }
+    }
+
     @Override
     protected InteractionResultHolder<ItemStack> withdrawCoins(Player player, ItemStack bundle) {
         int stored = getStoredCoins(bundle);
@@ -73,31 +87,22 @@ public class CopperCoinBundleItem extends BundleItem {
         setStoredCoins(bundle, stored - toWithdraw);
         int remaining = toWithdraw;
 
-        // 优先使用大面额铜币
-        Item fiftyCoin = ItemsRegistry.FIFTY_COPPER_COINS.get();
-        int fiftyCount = remaining / 50;
-        if (fiftyCount > 0) {
-            player.addItem(new ItemStack(fiftyCoin, fiftyCount));
-            remaining %= 50;
-        }
+        // 优先使用大面额铜币，通过handleCoins统一处理
+        handleCoins(player, remaining, 50, ItemsRegistry.FIFTY_COPPER_COINS);
+        remaining %= 50;
 
         if (remaining >= 10) {
-            Item tenCoin = ItemsRegistry.TEN_COPPER_COINS.get();
-            int tenCount = remaining / 10;
-            player.addItem(new ItemStack(tenCoin, tenCount));
+            handleCoins(player, remaining, 10, ItemsRegistry.TEN_COPPER_COINS);
             remaining %= 10;
         }
 
         if (remaining >= 5) {
-            Item fiveCoin = ItemsRegistry.FIVE_COPPER_COINS.get();
-            int fiveCount = remaining / 5;
-            player.addItem(new ItemStack(fiveCoin, fiveCount));
+            handleCoins(player, remaining, 5, ItemsRegistry.FIVE_COPPER_COINS);
             remaining %= 5;
         }
 
         if (remaining > 0) {
-            Item oneCoin = ItemsRegistry.COPPER_COIN.get();
-            player.addItem(new ItemStack(oneCoin, remaining));
+            handleCoins(player, remaining, 1, ItemsRegistry.COPPER_COIN);
         }
 
         player.displayClientMessage(
