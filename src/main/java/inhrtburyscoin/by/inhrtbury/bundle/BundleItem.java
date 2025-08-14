@@ -1,6 +1,5 @@
 package inhrtburyscoin.by.inhrtbury.bundle;
 
-import inhrtburyscoin.by.inhrtbury.InhrtburysCoinMod;
 import inhrtburyscoin.by.inhrtbury.coin.CoinItem;
 import inhrtburyscoin.by.inhrtbury.coin.CoinType;
 import net.minecraft.nbt.CompoundTag;

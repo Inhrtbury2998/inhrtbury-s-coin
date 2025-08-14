@@ -27,7 +27,7 @@ public class InhrtburysCoinMod
 
     public static final RegistryObject<CreativeModeTab> INHRTBURYSCOIN_TAB = CREATIVE_MODE_TABS.register("inhrtburyscoin_tab",
             () -> CreativeModeTab.builder()
-                    .icon(() -> new ItemStack(ItemsRegistry.TEN_GOLD_COINS.get()))
+                    .icon(() -> new ItemStack(ItemsRegistry.FIFTY_GOLD_COINS.get()))
                     .title(Component.translatable("itemGroup.inhrtburyscoin_tab"))
                     .displayItems((parameters, output) -> {
                         output.accept(ItemsRegistry.GOLD_COIN_BUNDLE.get());
@@ -52,6 +52,7 @@ public class InhrtburysCoinMod
         IEventBus modEventBus = context.getModEventBus();
 
         ItemsRegistry.ITEMS.register(modEventBus);
+        BlocksRegistry.BLOCKS.register(modEventBus);
         CREATIVE_MODE_TABS.register(modEventBus);
 
     }
