@@ -1,6 +1,5 @@
 package inhrtburyscoin.by.inhrtbury.bundle;
 
-import inhrtburyscoin.by.inhrtbury.ItemsRegistry;
 import inhrtburyscoin.by.inhrtbury.coin.CoinType;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResultHolder;

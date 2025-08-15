@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "inhrtburyscoin:five_diamond_coins"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "inhrtburyscoin:blocks/five_diamond_coins_block"
+}
