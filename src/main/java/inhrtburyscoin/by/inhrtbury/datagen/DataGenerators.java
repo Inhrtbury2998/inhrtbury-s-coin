@@ -22,6 +22,7 @@ public class DataGenerators {
 
         // 注册方块战利品表生成器
         generator.addProvider(event.includeServer(), new ModBlockLootTablesProvider(packOutput));
+        generator.addProvider(event.includeServer(), new ModRecipeProvider(generator.getPackOutput()));
     }
 
     // 战利品表生成器包装类
