@@ -47,13 +47,21 @@ public class InhrtburysCoinMod
                         output.accept(ItemsRegistry.FIFTY_DIAMOND_COINS.get());
                     })
                     .build());
-    public InhrtburysCoinMod(FMLJavaModLoadingContext context)
-    {
+// Can't work lower than forge 47.4.0
+//    public InhrtburysCoinMod(FMLJavaModLoadingContext context)
+//    {
+//        IEventBus modEventBus = context.getModEventBus();
+//
+//        ItemsRegistry.ITEMS.register(modEventBus);
+//        BlocksRegistry.BLOCKS.register(modEventBus);
+//        CREATIVE_MODE_TABS.register(modEventBus);
+//
+//    }
+    public InhrtburysCoinMod(){
+        FMLJavaModLoadingContext context = FMLJavaModLoadingContext.get();
         IEventBus modEventBus = context.getModEventBus();
-
         ItemsRegistry.ITEMS.register(modEventBus);
         BlocksRegistry.BLOCKS.register(modEventBus);
         CREATIVE_MODE_TABS.register(modEventBus);
-
     }
 }
